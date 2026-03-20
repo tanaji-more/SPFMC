@@ -27,6 +27,7 @@ include '../includes/header.php';
         <div class="about-corner"></div>
       </div>
 
+      
       <div>
         <div class="cred-pills">
           <span class="cred-pill">CA Background</span>
