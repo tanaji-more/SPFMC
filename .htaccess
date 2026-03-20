@@ -1,0 +1,65 @@
+Options -Indexes
+ServerSignature Off
+
+RewriteEngine On
+RewriteBase /spfmc/
+
+# Force HTTPS (uncomment on live server)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── CLEAN URL ROUTES ─────────────────────────────
+# Public pages
+RewriteRule ^$                    public/index.php [L]
+RewriteRule ^home$                public/index.php [L]
+RewriteRule ^about$               public/about.php [L]
+RewriteRule ^plans$               public/plans.php [L]
+RewriteRule ^how-it-works$        public/how-it-works.php [L]
+RewriteRule ^faq$                 public/faq.php [L]
+RewriteRule ^contact$             public/contact.php [L]
+RewriteRule ^terms$               public/terms.php [L]
+RewriteRule ^privacy$             public/privacy.php [L]
+RewriteRule ^grievance$           public/grievance.php [L]
+
+# Auth
+RewriteRule ^login$               public/client/login.php [L]
+RewriteRule ^register$            public/register.php [L]
+RewriteRule ^logout$              public/client/logout.php [L]
+
+# Client portal
+RewriteRule ^dashboard$           public/client/dashboard.php [L]
+RewriteRule ^kyc$                 public/client/kyc-upload.php [L]
+RewriteRule ^my/dashboard$        public/client/dashboard.php [L]
+RewriteRule ^my/kyc$              public/client/kyc-upload.php [L]
+
+# Admin panel
+RewriteRule ^admin$               public/admin/dashboard.php [L]
+RewriteRule ^admin/login$         public/admin/login.php [L]
+RewriteRule ^admin/logout$        public/admin/logout.php [L]
+RewriteRule ^admin/dashboard$     public/admin/dashboard.php [L]
+RewriteRule ^admin/clients$       public/admin/clients.php [L]
+RewriteRule ^admin/client/(.+)$   public/admin/client-detail.php?id=$1 [L,QSA]
+RewriteRule ^admin/kyc$           public/admin/kyc-review.php [L]
+RewriteRule ^admin/payouts$       public/admin/payouts.php [L]
+RewriteRule ^admin/aum$           public/admin/aum.php [L]
+RewriteRule ^admin/reports$       public/admin/reports.php [L]
+
+# ── SECURITY ─────────────────────────────────────
+# Block access to sensitive directories
+RedirectMatch 403 ^/spfmc/config/.*$
+RedirectMatch 403 ^/spfmc/includes/.*$
+RedirectMatch 403 ^/spfmc/uploads/kyc/.*$
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_php8.c>
+  php_flag expose_php Off
+  php_flag display_errors Off
+  php_flag log_errors On
+</IfModule>

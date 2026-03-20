@@ -1,0 +1,8 @@
+# Block direct access to uploaded files
+Options -Indexes
+Deny from all
+
+# Allow only PHP to access these files
+<FilesMatch "\.php$">
+  Allow from all
+</FilesMatch>
